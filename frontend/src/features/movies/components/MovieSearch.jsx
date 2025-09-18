@@ -73,3 +73,4 @@ const MovieSearch = ({ onSearchResults, onLoading }) => {
 };
 
 export default MovieSearch;
+

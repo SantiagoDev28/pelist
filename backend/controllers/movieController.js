@@ -3,13 +3,6 @@ import MovieModel from "../models/movieModel.js";
 class MovieController {
   // Obtener todas las películas del usuario
   static async getUserMovies(req, res) {
-    console.log("\n=== 🚀 getUserMovies INICIADO ===");
-    console.log("Headers recibidos:", req.headers);
-    console.log("req object keys:", Object.keys(req));
-    console.log("req.userId:", req.userId);
-    console.log("Tipo de req.userId:", typeof req.userId);
-    console.log("req.userId === undefined:", req.userId === undefined);
-    
     try {
       const userId = req.userId;
       
@@ -71,7 +64,7 @@ class MovieController {
   // Agregar película a favoritos
   static async addMovie(req, res) {
     try {
-      const userId = req.body.userId;
+      const userId = req.userId;
       const { title, year, director, genre, imdb_id, poster_url } = req.body;
 
       console.log("Datos recibidos:", {
@@ -156,7 +149,7 @@ class MovieController {
   static async deleteMovie(req, res) {
     try {
       const { id } = req.params;
-      const userId = req.body.userId || 1;
+      const userId = req.userId;
 
       // Verificar que la película existe y pertenece al usuario
       const existingMovie = await MovieModel.getMovieById(id, userId);
